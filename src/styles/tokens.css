@@ -1,0 +1,175 @@
+:root {
+  /* Obsidian Monolith × Luxury Automotive Palette (Dark Default) */
+  --bg: #050911;
+  --surface: #0b1220;
+  --surface-elevated: #101827;
+  --card: #131e31;
+  --card-hover: #192842;
+  --border: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(148, 163, 184, 0.28);
+
+  --accent-cyan: #22d3ee;
+  --accent-cyan-soft: rgba(34, 211, 238, 0.14);
+  --accent-blue: #3b82f6;
+  --accent-blue-soft: rgba(59, 130, 246, 0.18);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-on-cyan: #040914;
+
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --emergency: #ef4444;
+  --emergency-btn: #dc2626;
+  --emergency-btn-hover: #b91c1c;
+
+  --shaft-bg: #040811;
+  --shaft-track: #070d19;
+  --door-base: #162238;
+  --keycap-bg: #10192b;
+  --keycap-hover: #16233b;
+  --keycap-border: rgba(255, 255, 255, 0.09);
+  --hover-tint: rgba(255, 255, 255, 0.06);
+  --rail-line: rgba(255, 255, 255, 0.11);
+  --tick-line: rgba(255, 255, 255, 0.05);
+  --led-idle: rgba(255, 255, 255, 0.14);
+  --cabin-interior: radial-gradient(circle at 50% 0%, rgba(254, 243, 199, 0.34), #132238 56%, #070d19 100%);
+  --cabin-interior-mini: radial-gradient(circle, rgba(254, 243, 199, 0.32), #0f172a 85%);
+  --cabin-interior-emergency: radial-gradient(circle at 50% 20%, rgba(239, 68, 68, 0.48), #090d16 78%);
+  --sill-gradient: linear-gradient(90deg, #0e1624, #2c3b54, #0e1624);
+  --door-handle: rgba(255, 255, 255, 0.18);
+  --phone-stage: #03060d;
+  --phone-bezel: #1e293b;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+
+  --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Noto Sans Devanagari', sans-serif;
+  --font-scale: 1;
+  --screen-brightness: 1;
+
+  --focus-ring: #22d3ee;
+  --focus-width: 3px;
+
+  --glow-cyan: 0 0 0 1px rgba(34, 211, 238, 0.65), 0 0 28px -2px rgba(34, 211, 238, 0.35);
+  --glow-blue: 0 0 0 1px rgba(59, 130, 246, 0.65), 0 0 22px -2px rgba(59, 130, 246, 0.3);
+  --glow-emergency: 0 0 0 1px rgba(239, 68, 68, 0.7), 0 0 30px -2px rgba(239, 68, 68, 0.35);
+  --glow-warning: 0 0 0 1px rgba(245, 158, 11, 0.65), 0 0 24px -2px rgba(245, 158, 11, 0.28);
+
+  --transition-fast: 140ms;
+  --transition-base: 200ms;
+}
+
+[data-theme='light'] {
+  /* Architectural Porcelain & Brushed Silver Palette */
+  --bg: #eef3f9;
+  --surface: #ffffff;
+  --surface-elevated: #f8fafc;
+  --card: #f1f5f9;
+  --card-hover: #e2e8f0;
+  --border: rgba(15, 23, 42, 0.12);
+  --border-strong: rgba(15, 23, 42, 0.22);
+
+  --accent-cyan: #0e7490;
+  --accent-cyan-soft: rgba(14, 116, 144, 0.12);
+  --accent-blue: #2563eb;
+  --accent-blue-soft: rgba(37, 99, 235, 0.12);
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-on-cyan: #ffffff;
+
+  --success: #15803d;
+  --warning: #b45309;
+  --emergency: #dc2626;
+  --emergency-btn: #dc2626;
+  --emergency-btn-hover: #b91c1c;
+
+  --shaft-bg: #e2e8f0;
+  --shaft-track: #edf2f7;
+  --door-base: #cbd5e1;
+  --keycap-bg: #ffffff;
+  --keycap-hover: #f1f5f9;
+  --keycap-border: rgba(15, 23, 42, 0.16);
+  --hover-tint: rgba(15, 23, 42, 0.06);
+  --rail-line: rgba(15, 23, 42, 0.14);
+  --tick-line: rgba(15, 23, 42, 0.07);
+  --led-idle: rgba(15, 23, 42, 0.16);
+  --cabin-interior: radial-gradient(circle at 50% 0%, rgba(254, 243, 199, 0.72), #f8fafc 58%, #e2e8f0 100%);
+  --cabin-interior-mini: radial-gradient(circle, rgba(254, 249, 195, 0.85), #e2e8f0 88%);
+  --cabin-interior-emergency: radial-gradient(circle at 50% 20%, rgba(239, 68, 68, 0.25), #fef2f2 80%);
+  --sill-gradient: linear-gradient(90deg, #94a3b8, #cbd5e1, #94a3b8);
+  --door-handle: rgba(15, 23, 42, 0.24);
+  --phone-stage: #d8e2ef;
+  --phone-bezel: #1e293b;
+
+  --focus-ring: #0e7490;
+  --glow-cyan: 0 0 0 1px rgba(14, 116, 144, 0.4), 0 8px 22px -8px rgba(14, 116, 144, 0.35);
+  --glow-blue: 0 0 0 1px rgba(37, 99, 235, 0.35), 0 8px 20px -8px rgba(37, 99, 235, 0.28);
+  --glow-emergency: 0 0 0 1px rgba(220, 38, 38, 0.45), 0 8px 22px -8px rgba(220, 38, 38, 0.35);
+  --glow-warning: 0 0 0 1px rgba(180, 83, 9, 0.4), 0 8px 20px -8px rgba(180, 83, 9, 0.25);
+}
+
+[data-theme='high_contrast'] {
+  --bg: #000000;
+  --surface: #070707;
+  --surface-elevated: #0e0e0e;
+  --card: #121212;
+  --card-hover: #242424;
+  --border: #ffffff;
+  --border-strong: #ffffff;
+
+  --accent-cyan: #00f0ff;
+  --accent-cyan-soft: rgba(0, 240, 255, 0.22);
+  --accent-blue: #60a5fa;
+  --text-primary: #ffffff;
+  --text-secondary: #e2e8f0;
+  --text-on-cyan: #000000;
+
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --emergency: #ff4d4d;
+  --emergency-btn: #dc2626;
+  --emergency-btn-hover: #991b1b;
+
+  --shaft-bg: #000000;
+  --shaft-track: #0a0a0a;
+  --door-base: #1a1a1a;
+  --keycap-bg: #121212;
+  --keycap-hover: #262626;
+  --keycap-border: #ffffff;
+  --hover-tint: rgba(255, 255, 255, 0.15);
+  --rail-line: rgba(255, 255, 255, 0.35);
+  --tick-line: rgba(255, 255, 255, 0.2);
+  --led-idle: rgba(255, 255, 255, 0.45);
+  --cabin-interior: #000000;
+  --cabin-interior-mini: #000000;
+  --cabin-interior-emergency: #330000;
+  --sill-gradient: linear-gradient(90deg, #ffffff, #cbd5e1, #ffffff);
+  --door-handle: #ffffff;
+  --phone-stage: #000000;
+  --phone-bezel: #ffffff;
+
+  --focus-ring: #fde047;
+  --focus-width: 4px;
+  --glow-cyan: 0 0 0 2px #00f0ff;
+  --glow-blue: 0 0 0 2px #60a5fa;
+  --glow-emergency: 0 0 0 2px #ff4d4d;
+  --glow-warning: 0 0 0 2px #fbbf24;
+}
+
+[data-large-text='true'] {
+  --font-scale: 1.15;
+}
+
+[data-high-focus='true'] {
+  --focus-ring: #fde047;
+  --focus-width: 4px;
+}
+
+[data-reduced-motion='true'] {
+  --transition-fast: 0ms;
+  --transition-base: 0ms;
+}
