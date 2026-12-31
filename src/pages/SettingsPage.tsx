@@ -6,9 +6,11 @@ import {
   History,
   Lock,
   Mic,
+  Monitor,
   Play,
   Repeat2,
   RotateCcw,
+  Smartphone,
   Sun,
   Volume2,
   VolumeX,
@@ -334,6 +336,58 @@ export function SettingsPage() {
           </div>
         </section>
       </div>
+
+      {/* Screen Layout Mode: Desktop vs Mobile */}
+      <section className="panel-surface p-5 flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <div className="w-11 h-11 rounded-xl bg-accent-cyan/12 border border-accent-cyan/40 flex items-center justify-center text-accent-cyan shrink-0">
+            {prefs.viewportMode === 'mobile' ? (
+              <Smartphone className="w-5 h-5" aria-hidden="true" />
+            ) : (
+              <Monitor className="w-5 h-5" aria-hidden="true" />
+            )}
+          </div>
+          <div>
+            <h2 className="text-base font-bold text-text-primary">
+              {isTa ? 'திரை முறை (டெஸ்க்டாப் / மொபைல்)' : 'Screen Mode (Desktop / Mobile)'}
+            </h2>
+            <p className="text-xs text-text-secondary">
+              {isTa
+                ? 'உள்ளே & வெளியே (ஹால் பேனல்) இரண்டிலும் டெஸ்க்டாப் மற்றும் மொபைல் காட்சிக்கு மாறலாம்.'
+                : 'Switch between full Desktop layout and Mobile phone frame across Exit and Deck.'}
+            </p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-2.5 w-full sm:w-auto sm:min-w-[260px]">
+          <button
+            type="button"
+            onClick={() => updatePrefs({ viewportMode: 'laptop' })}
+            aria-pressed={prefs.viewportMode === 'laptop'}
+            className={`min-h-[52px] px-4 rounded-xl border-2 font-bold text-sm inline-flex items-center justify-center gap-2 cursor-pointer ${
+              prefs.viewportMode === 'laptop'
+                ? 'bg-accent-cyan text-text-on-cyan border-accent-cyan glow-cyan'
+                : 'bg-card hover:bg-card-hover text-text-primary border-border-strong'
+            }`}
+          >
+            <Monitor className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>{isTa ? 'டெஸ்க்டாப்' : 'Desktop'}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => updatePrefs({ viewportMode: 'mobile' })}
+            aria-pressed={prefs.viewportMode === 'mobile'}
+            className={`min-h-[52px] px-4 rounded-xl border-2 font-bold text-sm inline-flex items-center justify-center gap-2 cursor-pointer ${
+              prefs.viewportMode === 'mobile'
+                ? 'bg-accent-cyan text-text-on-cyan border-accent-cyan glow-cyan'
+                : 'bg-card hover:bg-card-hover text-text-primary border-border-strong'
+            }`}
+          >
+            <Smartphone className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>{isTa ? 'மொபைல்' : 'Mobile'}</span>
+          </button>
+        </div>
+      </section>
 
       {/* PIN-Protected Service Mode */}
       <section className="panel-surface p-5 flex flex-wrap items-center justify-between gap-4">

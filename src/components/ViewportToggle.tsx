@@ -23,7 +23,7 @@ export function ViewportToggle({ compact = false, className = '' }: ViewportTogg
     }
   };
 
-  const laptopLabel = isTa ? 'லேப்டாப் திரை' : 'Laptop view';
+  const desktopLabel = isTa ? 'டெஸ்க்டாப் திரை' : 'Desktop view';
   const mobileLabel = isTa ? 'மொபைல் திரை' : 'Mobile view';
 
   return (
@@ -36,8 +36,8 @@ export function ViewportToggle({ compact = false, className = '' }: ViewportTogg
         type="button"
         onClick={() => setMode('laptop')}
         aria-pressed={viewportMode === 'laptop'}
-        aria-label={laptopLabel}
-        title={laptopLabel}
+        aria-label={desktopLabel}
+        title={desktopLabel}
         className={`inline-flex items-center justify-center gap-1.5 rounded-md text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
           compact ? 'px-2 py-1 min-h-[28px]' : 'px-2.5 py-1 min-h-[30px]'
         } ${
@@ -47,7 +47,7 @@ export function ViewportToggle({ compact = false, className = '' }: ViewportTogg
         }`}
       >
         <Monitor className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-        {!compact && <span className="hidden xl:inline">{isTa ? 'லேப்டாப்' : 'Laptop'}</span>}
+        {!compact && <span className="hidden sm:inline">{isTa ? 'டெஸ்க்டாப்' : 'Desktop'}</span>}
       </button>
 
       <button
@@ -65,7 +65,7 @@ export function ViewportToggle({ compact = false, className = '' }: ViewportTogg
         }`}
       >
         <Smartphone className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-        {!compact && <span className="hidden xl:inline">{isTa ? 'மொபைல்' : 'Mobile'}</span>}
+        {!compact && <span className="hidden sm:inline">{isTa ? 'மொபைல்' : 'Mobile'}</span>}
       </button>
     </div>
   );

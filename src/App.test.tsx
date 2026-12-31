@@ -209,7 +209,7 @@ describe('ELEVATE X UI integration', () => {
     expect(await screen.findByText(/404 — Route Not Found/i)).toBeInTheDocument();
   });
 
-  it('switches between Laptop and Mobile screen modes on both Exit (/) and Lift Inside (/deck)', async () => {
+  it('switches between Desktop and Mobile screen modes on both Exit (/) and Lift Inside (/deck)', async () => {
     const user = userEvent.setup();
     window.history.pushState({}, '', '/');
     render(<App />);
@@ -219,15 +219,15 @@ describe('ELEVATE X UI integration', () => {
     expect(useElevatorStore.getState().prefs.viewportMode).toBe('mobile');
     expect(document.querySelector('[data-viewport-mode="mobile"]')).toBeInTheDocument();
 
-    // Navigate into /deck while staying in Mobile view, then switch back to Laptop view
+    // Navigate into /deck while staying in Mobile view, then switch back to Desktop view
     act(() => {
       window.history.pushState({}, '', '/deck');
       window.dispatchEvent(new PopStateEvent('popstate'));
     });
-    expect(await screen.findByRole('button', { name: /Laptop view/i })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: /Desktop view/i })).toBeInTheDocument();
     expect(document.querySelector('[data-viewport-mode="mobile"]')).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: /Laptop view/i }));
+    await user.click(screen.getByRole('button', { name: /Desktop view/i }));
     expect(useElevatorStore.getState().prefs.viewportMode).toBe('laptop');
     expect(document.querySelector('[data-viewport-mode="laptop"]')).toBeInTheDocument();
   });
