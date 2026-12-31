@@ -9,9 +9,12 @@ interface ShaftVisualizerProps {
 }
 
 /**
- * Architectural glass hoistway displaying all 20 stops, live laser route
- * corridor spanning every queued/pending stop, numbered stop beacons,
- * inverse counterweight, and glass-and-titanium cabin with sliding doors.
+ * Architectural glass hoistway displaying all 20 stops.
+ * - Desktop (`!compact`): full-height vertical glass hoistway with all 20 labels,
+ *   counterweight, active laser corridor, and glass cabin.
+ * - Mobile (`compact`): sleek horizontal 20-stop rail with moving cabin capsule,
+ *   active route beam, and crisp stop badges (zero vertical label overlap or
+ *   squished pancake cabin).
  */
 export function ShaftVisualizer({ elevator, compact = false }: ShaftVisualizerProps) {
   const floorCount = MAX_FLOOR_INDEX + 1;
@@ -26,7 +29,7 @@ export function ShaftVisualizer({ elevator, compact = false }: ShaftVisualizerPr
   );
   const stopOrderMap = new Map(orderedRoute.map((id, i) => [id, i + 1]));
 
-  // Illuminated vertical rail segment from current cabin position to extreme queued stop
+  // Illuminated rail segment from current cabin position to extreme queued stop
   const routeIndices = [elevator.position, ...orderedRoute.map((id) => getFloorIndex(id))];
   const minIdx = Math.min(...routeIndices);
   const maxIdx = Math.max(...routeIndices);
@@ -43,11 +46,132 @@ export function ShaftVisualizer({ elevator, compact = false }: ShaftVisualizerPr
           ? 'border-accent-cyan glow-cyan'
           : 'border-accent-blue/80 glow-blue';
 
+  if (compact) {
+    const carPct = (elevator.position / MAX_FLOOR_INDEX) * 100;
+    const beamStartPct = (minIdx / MAX_FLOOR_INDEX) * 100;
+    const beamWidthPct = ((maxIdx - minIdx) / MAX_FLOOR_INDEX) * 100;
+    const landmarkTicks: readonly { id: string; idx: number }[] = [
+      { id: 'B3', idx: 0 },
+      { id: 'G', idx: 3 },
+      { id: '8', idx: 11 },
+      { id: '16', idx: 19 },
+    ];
+
+    return (
+      <div
+        className="w-full rounded-xl border border-border-strong bg-[var(--shaft-bg)] px-3 pt-3 pb-2.5 flex flex-col gap-2 select-none"
+        role="img"
+        aria-label={`Elevator shaft showing cabin at floor ${elevator.currentFloorId}${
+          orderedRoute.length > 0 ? `, queued stops ${orderedRoute.join(', ')}` : ''
+        }, doors ${elevator.door}`}
+      >
+        {/* Horizontal track + stop pins + sliding cabin capsule */}
+        <div className="relative h-11 flex items-center mx-3">
+          {/* Base rail */}
+          <div className="absolute inset-x-0 h-[3px] rounded-full bg-[var(--rail-line)]" aria-hidden="true" />
+
+          {/* Active route corridor beam */}
+          {orderedRoute.length > 0 && beamWidthPct > 0 && (
+            <div
+              className="absolute h-[4px] rounded-full bg-accent-cyan/70"
+              style={{
+                left: `${beamStartPct}%`,
+                width: `${beamWidthPct}%`,
+                boxShadow: '0 0 12px rgba(34, 211, 238, 0.55)',
+              }}
+              aria-hidden="true"
+            />
+          )}
+
+          {/* Subtle tick marks for all 20 floors */}
+          {Array.from({ length: floorCount }, (_, idx) => (
+            <span
+              key={idx}
+              className={`absolute -translate-x-1/2 rounded-full pointer-events-none ${
+                idx === 0 || idx === 3 || idx === 11 || idx === 19
+                  ? 'w-[2px] h-2.5 bg-border-strong'
+                  : 'w-[1px] h-1.5 bg-[var(--tick-line)]'
+              }`}
+              style={{ left: `${(idx / MAX_FLOOR_INDEX) * 100}%` }}
+              aria-hidden="true"
+            />
+          ))}
+
+          {/* Queued / pending stop marker beacons */}
+          {orderedRoute.map((floorId, i) => {
+            const idx = getFloorIndex(floorId);
+            if (idx === elevator.currentFloorIndex) return null;
+            const isQueued = elevator.queueFloorIds.includes(floorId);
+            const pct = (idx / MAX_FLOOR_INDEX) * 100;
+            return (
+              <div
+                key={floorId}
+                className="absolute -translate-x-1/2 -top-0.5 flex flex-col items-center pointer-events-none"
+                style={{ left: `${pct}%` }}
+                aria-hidden="true"
+              >
+                <span
+                  className={`min-w-[16px] h-[16px] px-1 rounded-full text-[8px] font-extrabold tabular-nums flex items-center justify-center leading-none ${
+                    isQueued
+                      ? 'bg-accent-blue text-white glow-blue'
+                      : 'bg-accent-cyan text-text-on-cyan glow-cyan'
+                  }`}
+                >
+                  {i + 1}
+                </span>
+              </div>
+            );
+          })}
+
+          {/* Sliding miniature elevator car capsule */}
+          <div
+            className={`absolute top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 min-w-[40px] h-7 px-1.5 rounded-lg border-2 flex items-center justify-center gap-0.5 overflow-hidden will-change-transform bg-surface ${cabinBorder}`}
+            style={{
+              left: `${carPct}%`,
+              transition: 'left 110ms linear, border-color 180ms ease',
+            }}
+            aria-hidden="true"
+          >
+            <div
+              className="absolute inset-0 opacity-60"
+              style={{
+                background:
+                  elevator.safety === 'emergency'
+                    ? 'var(--cabin-interior-emergency)'
+                    : 'var(--cabin-interior-mini)',
+              }}
+            />
+            <span className="relative z-10 inline-flex items-center gap-0.5 text-[10px] font-extrabold tabular-nums text-text-primary leading-none">
+              {elevator.motion === 'moving_up' && (
+                <ArrowUp className="w-2.5 h-2.5 text-accent-cyan shrink-0" />
+              )}
+              {elevator.motion === 'moving_down' && (
+                <ArrowDown className="w-2.5 h-2.5 text-accent-cyan shrink-0" />
+              )}
+              <span>{elevator.currentFloorId}</span>
+            </span>
+          </div>
+        </div>
+
+        {/* Clean sparse landmark floor labels (zero overlap!) */}
+        <div className="relative h-3.5 mx-3 text-[9px] font-bold uppercase tracking-wider text-text-secondary tabular-nums">
+          {landmarkTicks.map((tick) => (
+            <span
+              key={tick.id}
+              className="absolute -translate-x-1/2 leading-none"
+              style={{ left: `${(tick.idx / MAX_FLOOR_INDEX) * 100}%` }}
+            >
+              {tick.id}
+            </span>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div
-      className={`relative flex flex-col w-full select-none ${
-        compact ? 'h-[240px]' : 'h-[280px] sm:h-full min-h-[260px]'
-      } rounded-2xl border border-border-strong bg-[var(--shaft-bg)] p-2 overflow-hidden`}
+      className="relative flex flex-col w-full select-none h-[280px] sm:h-full min-h-[260px] rounded-2xl border border-border-strong bg-[var(--shaft-bg)] p-2 overflow-hidden"
       role="img"
       aria-label={`Elevator shaft showing cabin at floor ${elevator.currentFloorId}${
         orderedRoute.length > 0 ? `, queued stops ${orderedRoute.join(', ')}` : ''

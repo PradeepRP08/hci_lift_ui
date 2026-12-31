@@ -210,18 +210,6 @@ export function ControlsPanel({ compact = false }: { compact?: boolean }) {
             </div>
           </div>
 
-          {/* Live passenger-scaled door hold duration */}
-          <div className="flex items-center justify-between text-[11px] font-medium text-text-secondary tabular-nums">
-            <span>{lang === 'ta' ? 'கதவு திறந்திருக்கும் நேரம்' : 'Door hold time'}</span>
-            <span className={isOverload ? 'text-warning font-bold' : 'text-accent-cyan font-bold'}>
-              {isOverload
-                ? lang === 'ta'
-                  ? 'திறந்தே இருக்கும்'
-                  : 'Held open'
-                : `${doorHoldSec.toFixed(1)}s`}
-            </span>
-          </div>
-
           {isOverload && (
             <span className="text-[11px] font-extrabold uppercase tracking-wider text-warning leading-none">
               +{excess} {t.overLimitLabel}

@@ -133,8 +133,12 @@ export function FloorGrid({ expanded = false, compact = false }: FloorGridProps)
 
       {/* 4 x 5 CNC-machined multi-select floor keypad — flexes cleanly to NEVER clip */}
       <div
-        className={`grid grid-cols-4 grid-rows-5 gap-2 ${
-          expanded ? 'my-1' : 'flex-1 min-h-[250px]'
+        className={`grid grid-cols-4 grid-rows-5 ${
+          compact
+            ? 'gap-1.5'
+            : expanded
+              ? 'gap-2 my-1'
+              : 'gap-2 flex-1 min-h-[250px]'
         }`}
         role="group"
         aria-label={t.selectDestination}
@@ -177,7 +181,7 @@ export function FloorGrid({ expanded = false, compact = false }: FloorGridProps)
               }`}
               className={`relative flex flex-col items-center justify-center rounded-xl border font-extrabold tabular-nums transition-all duration-150 select-none overflow-hidden min-h-0 px-1 py-1 ${
                 compact
-                  ? 'min-h-[60px] text-lg'
+                  ? 'min-h-[50px] text-lg'
                   : expanded
                     ? 'min-h-[76px] lg:min-h-[88px] text-3xl'
                     : 'text-xl xl:text-2xl [@media(min-height:940px)]:min-h-[80px] [@media(min-height:940px)]:text-[1.75rem]'
