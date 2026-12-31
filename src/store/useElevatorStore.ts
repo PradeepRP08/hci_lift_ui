@@ -222,6 +222,7 @@ export const useElevatorStore = create<ElevatorStore>((set, get) => ({
             interrupt: voiceScript.interrupt,
             rate: voiceScript.rate,
             gender: prefs.voiceGender,
+            category: voiceScript.category,
           });
         }
       }
@@ -278,6 +279,7 @@ export const useElevatorStore = create<ElevatorStore>((set, get) => ({
           interrupt: true,
           rate: translatedScript?.rate ?? 1.0,
           gender: nextPrefs.voiceGender,
+          category: translatedScript?.category ?? 'door',
         });
       }
     }
@@ -319,6 +321,7 @@ export const useElevatorStore = create<ElevatorStore>((set, get) => ({
           interrupt: true,
           rate: 1.0,
           gender: prefs.voiceGender,
+          category: 'door',
         });
       }
       dispatch({ type: 'DOOR_OPEN' });
@@ -368,6 +371,7 @@ export const useElevatorStore = create<ElevatorStore>((set, get) => ({
       interrupt: true,
       rate: liveScript?.rate ?? 0.98,
       gender: prefs.voiceGender,
+      category: liveScript?.category ?? 'preview',
     });
   },
 
@@ -391,6 +395,7 @@ export const useElevatorStore = create<ElevatorStore>((set, get) => ({
       interrupt: true,
       rate: sample.rate,
       gender: prefs.voiceGender,
+      category: 'preview',
     });
   },
 

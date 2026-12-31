@@ -1,6 +1,7 @@
 import { Volume2, VolumeX } from 'lucide-react';
 import { useElevatorStore } from '../store/useElevatorStore';
 import type { LanguageCode } from '../types/lift';
+import { hasNativeVoiceForLanguage } from '../utils/audio';
 import { getTranslations } from '../utils/i18n';
 
 const LANG_PILLS: readonly { code: LanguageCode; short: string; label: string }[] = [
@@ -21,6 +22,12 @@ export function AnnouncementBanner() {
   const updatePrefs = useElevatorStore((s) => s.updatePrefs);
   const t = getTranslations(prefs.language);
   const isMobile = prefs.viewportMode === 'mobile';
+  const missingTamilVoice =
+    prefs.audioGuidance &&
+    prefs.voiceLanguage === 'ta' &&
+    typeof window !== 'undefined' &&
+    'speechSynthesis' in window &&
+    !hasNativeVoiceForLanguage('ta');
 
   return (
     <div
@@ -67,6 +74,18 @@ export function AnnouncementBanner() {
             <p className="text-xs font-semibold text-text-primary truncate" role="status">
               {currentAnnouncement}
             </p>
+            {missingTamilVoice && (
+              <span
+                className="text-[10px] font-bold text-warning shrink-0 hidden lg:inline"
+                title={
+                  prefs.language === 'ta'
+                    ? 'இந்த உலாவியில் தமிழ் TTS குரல் இல்லை'
+                    : 'No Tamil TTS voice pack found on this device — captions active'
+                }
+              >
+                {prefs.language === 'ta' ? '(தமிழ் குரல் இல்லை)' : '(no TA voice pack)'}
+              </span>
+            )}
           </div>
         </div>
 
