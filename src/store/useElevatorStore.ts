@@ -249,14 +249,49 @@ export const useElevatorStore = create<ElevatorStore>((set, get) => ({
   },
 
   updatePrefs: (patch) => {
-    const nextPrefs = { ...get().prefs, ...patch };
+    const prevPrefs = get().prefs;
+    const elevator = get().elevator;
+    const nextPrefs = { ...prevPrefs, ...patch };
     savePreferences(nextPrefs);
     applyPreferencesToDocument(nextPrefs);
-    if (patch.audioGuidance === false) {
+
+    let nextCurrentText = get().currentAnnouncement;
+    let nextAnnouncement = get().announcement;
+
+    const voiceLangChanged = prevPrefs.voiceLanguage !== nextPrefs.voiceLanguage;
+    const uiLangChanged = prevPrefs.language !== nextPrefs.language;
+
+    if (patch.audioGuidance === false || voiceLangChanged) {
       stopSpeaking();
     }
-    syncAlarmAudio(get().elevator.alarmActive, nextPrefs);
-    set({ prefs: nextPrefs });
+
+    if (voiceLangChanged) {
+      const translatedScript = buildVoiceAnnouncement(elevator, nextPrefs.voiceLanguage);
+      nextCurrentText =
+        translatedScript?.text ??
+        (nextPrefs.voiceLanguage === 'ta'
+          ? `குரல் அறிவிப்பு தயார் — தளம் ${elevator.currentFloorId}.`
+          : `Voice announcement ready — Floor ${elevator.currentFloorId}.`);
+
+      if (nextPrefs.audioGuidance) {
+        speakMessage(nextCurrentText, nextPrefs.voiceLanguage, nextPrefs.volume, true, {
+          interrupt: true,
+          rate: translatedScript?.rate ?? 1.0,
+          gender: nextPrefs.voiceGender,
+        });
+      }
+    }
+
+    if (uiLangChanged) {
+      nextAnnouncement = formatNoticeMessage(elevator.lastNotice, nextPrefs.language);
+    }
+
+    syncAlarmAudio(elevator.alarmActive, nextPrefs);
+    set({
+      prefs: nextPrefs,
+      currentAnnouncement: nextCurrentText,
+      announcement: nextAnnouncement,
+    });
   },
 
   setDemoDrawerOpen: (open) => set({ demoDrawerOpen: open }),
@@ -324,14 +359,14 @@ export const useElevatorStore = create<ElevatorStore>((set, get) => ({
   },
 
   repeatLastAnnouncement: () => {
-    const { announcementHistory, currentAnnouncement, prefs } = get();
-    const latest = announcementHistory[0];
-    const text = latest?.text ?? currentAnnouncement;
-    const lang = latest?.lang ?? prefs.voiceLanguage;
+    const { elevator, announcementHistory, currentAnnouncement, prefs } = get();
+    const latestSameLang = announcementHistory.find((r) => r.lang === prefs.voiceLanguage);
+    const liveScript = buildVoiceAnnouncement(elevator, prefs.voiceLanguage);
+    const text = liveScript?.text ?? latestSameLang?.text ?? currentAnnouncement;
     set({ currentAnnouncement: text });
-    speakMessage(text, lang, Math.max(40, prefs.volume), prefs.audioGuidance, {
+    speakMessage(text, prefs.voiceLanguage, Math.max(40, prefs.volume), prefs.audioGuidance, {
       interrupt: true,
-      rate: 0.98,
+      rate: liveScript?.rate ?? 0.98,
       gender: prefs.voiceGender,
     });
   },

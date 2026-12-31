@@ -242,7 +242,16 @@ describe('ELEVATE X UI integration', () => {
     expect(document.documentElement.lang).toBe('ta');
     expect(useElevatorStore.getState().prefs.voiceLanguage).toBe('ta');
     expect(screen.getByText(/திரை & குரல் அமைப்புகள்/i)).toBeInTheDocument();
+    expect(useElevatorStore.getState().currentAnnouncement).toMatch(/குரல்|தளம்|கதவு/);
 
+    // Switching back to English updates voice banner text immediately (no stale Tamil)
+    const englishButtons = screen.getAllByRole('button', { name: /^English$/i });
+    await user.click(englishButtons[0]!);
+    expect(useElevatorStore.getState().prefs.voiceLanguage).toBe('en');
+    expect(useElevatorStore.getState().currentAnnouncement).toMatch(/Voice announcement ready|Doors|Floor/i);
+    expect(useElevatorStore.getState().currentAnnouncement).not.toMatch(/[\u0B80-\u0BFF]/);
+
+    await user.click(tamilButtons[tamilButtons.length - 1]!);
     await user.click(screen.getByRole('button', { name: /உயர் வேறுபாடு/i }));
     expect(document.documentElement.dataset.theme).toBe('high_contrast');
     expect(screen.queryByRole('button', { name: /हिन्दी/i })).not.toBeInTheDocument();
