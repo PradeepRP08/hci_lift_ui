@@ -3,12 +3,9 @@ import {
   ArrowLeft,
   Contrast,
   Globe,
-  History,
   Lock,
   Mic,
   Monitor,
-  Play,
-  Repeat2,
   RotateCcw,
   Smartphone,
   Sun,
@@ -16,20 +13,16 @@ import {
   VolumeX,
 } from 'lucide-react';
 import { useElevatorStore } from '../store/useElevatorStore';
-import type { LanguageCode, VoiceGender } from '../types/lift';
+import type { LanguageCode } from '../types/lift';
 import { getTranslations } from '../utils/i18n';
 import { getDefaultPreferences } from '../utils/storage';
 
 export function SettingsPage() {
   const prefs = useElevatorStore((s) => s.prefs);
   const updatePrefs = useElevatorStore((s) => s.updatePrefs);
-  const previewVoice = useElevatorStore((s) => s.previewVoice);
-  const repeatLastAnnouncement = useElevatorStore((s) => s.repeatLastAnnouncement);
-  const setHistoryDrawerOpen = useElevatorStore((s) => s.setHistoryDrawerOpen);
   const setServicePinDialogOpen = useElevatorStore((s) => s.setServicePinDialogOpen);
   const serviceUnlocked = useElevatorStore((s) => s.serviceUnlocked);
   const maintenanceMode = useElevatorStore((s) => s.elevator.maintenanceMode);
-  const historyCount = useElevatorStore((s) => s.announcementHistory.length);
   const t = getTranslations(prefs.language);
   const isTa = prefs.language === 'ta';
   const isMobile = prefs.viewportMode === 'mobile';
@@ -37,12 +30,6 @@ export function SettingsPage() {
   const languages: readonly { code: LanguageCode; label: string }[] = [
     { code: 'en', label: 'English' },
     { code: 'ta', label: 'தமிழ் (Tamil)' },
-  ];
-
-  const genders: readonly { code: VoiceGender; label: string }[] = [
-    { code: 'female', label: t.voiceFemale },
-    { code: 'male', label: t.voiceMale },
-    { code: 'neutral', label: t.voiceNeutral },
   ];
 
   return (
@@ -109,8 +96,8 @@ export function SettingsPage() {
           </div>
         </div>
 
-        <div className={`grid grid-cols-1 gap-4 pt-2 border-t border-border ${isMobile ? '' : 'lg:grid-cols-3'}`}>
-          <div className="flex flex-col gap-2">
+        <div className="pt-2 border-t border-border">
+          <div className="flex flex-col gap-2 max-w-md">
             <span className="text-xs font-bold uppercase tracking-wider text-text-secondary">
               {t.announcementLanguage}
             </span>
@@ -130,61 +117,6 @@ export function SettingsPage() {
                   {item.label}
                 </button>
               ))}
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-text-secondary">
-              {t.voiceGender}
-            </span>
-            <div className="grid grid-cols-3 gap-2">
-              {genders.map((g) => (
-                <button
-                  key={g.code}
-                  type="button"
-                  aria-pressed={prefs.voiceGender === g.code}
-                  onClick={() => updatePrefs({ voiceGender: g.code })}
-                  className={`min-h-[48px] px-2 rounded-xl border text-xs font-bold cursor-pointer ${
-                    prefs.voiceGender === g.code
-                      ? 'bg-accent-blue text-white border-accent-blue'
-                      : 'bg-card hover:bg-card-hover text-text-primary border-border-strong'
-                  }`}
-                >
-                  {g.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-text-secondary">
-              {t.playbackLog}
-            </span>
-            <div className="grid grid-cols-3 gap-2">
-              <button
-                type="button"
-                onClick={previewVoice}
-                className="min-h-[48px] px-2 rounded-xl bg-accent-cyan text-text-on-cyan font-bold text-xs flex items-center justify-center gap-1 cursor-pointer"
-              >
-                <Play className="w-3.5 h-3.5" aria-hidden="true" />
-                {t.previewLabel}
-              </button>
-              <button
-                type="button"
-                onClick={repeatLastAnnouncement}
-                className="min-h-[48px] px-2 rounded-xl border border-border-strong bg-card hover:bg-card-hover text-text-primary font-bold text-xs flex items-center justify-center gap-1 cursor-pointer"
-              >
-                <Repeat2 className="w-3.5 h-3.5 text-accent-cyan" aria-hidden="true" />
-                {t.repeatLabel}
-              </button>
-              <button
-                type="button"
-                onClick={() => setHistoryDrawerOpen(true)}
-                className="min-h-[48px] px-2 rounded-xl border border-accent-cyan/45 bg-accent-cyan/10 hover:bg-accent-cyan/20 text-accent-cyan font-bold text-xs flex items-center justify-center gap-1 cursor-pointer tabular-nums"
-              >
-                <History className="w-3.5 h-3.5" aria-hidden="true" />
-                {historyCount}
-              </button>
             </div>
           </div>
         </div>
