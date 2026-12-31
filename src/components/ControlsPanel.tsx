@@ -116,14 +116,14 @@ export function ControlsPanel({ compact = false }: { compact?: boolean }) {
       {/* Lower Safety & Load Telemetry */}
       <div className="pt-3 border-t border-border flex flex-col gap-3.5">
         {/* Armored Emergency Call Guard */}
-        <div className="p-1.5 rounded-2xl border border-emergency/50 safety-bezel">
+        <div className="p-1.5 rounded-2xl border border-emergency/50 safety-bezel overflow-hidden">
           {isEmergency ? (
-            <div className="grid grid-cols-[1fr_auto] gap-1.5">
+            <div className="flex flex-col gap-1.5 min-w-0">
               <Link
                 to="/emergency"
-                className="flex items-center justify-center gap-2 rounded-xl border-2 border-emergency bg-emergency/25 hover:bg-emergency/35 text-emergency font-extrabold tracking-[0.04em] uppercase h-[60px] [@media(min-height:860px)]:h-[72px] px-3 transition-colors emergency-border-pulse text-xs lg:text-sm"
+                className="w-full min-w-0 flex items-center justify-center gap-2 rounded-xl border-2 border-emergency bg-surface/90 hover:bg-emergency/20 text-emergency font-extrabold tracking-[0.06em] uppercase h-[46px] px-3 transition-colors emergency-border-pulse text-xs sm:text-sm"
               >
-                <OctagonAlert className="w-5 h-5 shrink-0" aria-hidden="true" />
+                <OctagonAlert className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span className="truncate">
                   {lang === 'ta' ? 'அவசரம் செயல்பாட்டில்' : 'Emergency Active'}
                 </span>
@@ -131,9 +131,9 @@ export function ControlsPanel({ compact = false }: { compact?: boolean }) {
               <button
                 type="button"
                 onClick={() => dispatch({ type: 'DEACTIVATE_EMERGENCY' })}
-                className="px-3.5 rounded-xl bg-success text-[#040914] font-extrabold text-xs uppercase tracking-wider h-[60px] [@media(min-height:860px)]:h-[72px] cursor-pointer hover:brightness-110 whitespace-nowrap"
+                className="w-full rounded-xl bg-success text-[#040914] font-extrabold text-xs uppercase tracking-[0.08em] h-[42px] px-3 cursor-pointer hover:brightness-110 transition-all"
               >
-                {lang === 'ta' ? 'நிறுத்து' : 'Deactivate'}
+                {lang === 'ta' ? 'அவசரம் நிறுத்து' : 'Deactivate Emergency'}
               </button>
             </div>
           ) : (
